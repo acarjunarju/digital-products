@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AC GROUPS — Digital Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+  <style>
+    :root{--accent:#0052D4;--muted:#5b6b7a}
+    *{box-sizing:border-box}
+    body{font-family:'Poppins',sans-serif;background:#f7fafc;color:#0b1220;margin:0}
+    .container{max-width:1100px;margin:40px auto;padding:20px}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo img{height:56px}
+    nav a{color:var(--muted);text-decoration:none;margin-left:16px;font-weight:600}
+
+    .hero{display:flex;gap:20px;align-items:center;background:white;padding:28px;border-radius:14px;box-shadow:0 8px 30px rgba(11,18,32,0.06)}
+    .hero-left{flex:1}
+    .hero h1{font-size:28px;margin-bottom:8px;color:var(--accent)}
+    .hero p{color:var(--muted);margin-bottom:12px}
+    .cta{background:var(--accent);color:white;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:22px}
+    .card{background:white;border-radius:12px;padding:12px;box-shadow:0 6px 18px rgba(11,18,32,0.04);overflow:hidden;display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;-o-object-fit:cover;object-fit:cover;border-radius:8px}
+    .card .body{padding:12px 6px;flex:1;display:flex;flex-direction:column}
+    .title{font-weight:700;color:#07122b;margin-bottom:6px}
+    .meta{color:var(--muted);font-size:14px;margin-bottom:12px}
+    .price{font-weight:800;color:var(--accent);margin-bottom:10px}
+    .buy{margin-top:auto}
+    .buy a{display:inline-block;background:var(--accent);color:white;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+
+    .featured{border:2px solid #ffd166}
+
+    .contact{margin-top:28px;background:white;padding:18px;border-radius:12px;box-shadow:0 8px 20px rgba(11,18,32,0.04);display:flex;align-items:center;justify-content:space-between}
+    .contact .left p{color:var(--muted)}
+    .whatsapp{background:#25D366;color:white;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+
+    footer{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
+    @media (max-width:720px){.hero{flex-direction:column}.contact{flex-direction:column;gap:12px}}
+  </style>
+  <link rel="stylesheet" crossorigin href="/assets/index-aKfiNvhV.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <img src="/assets/ac%20logo-DXQGm-F0.png" alt="AC GROUPS logo">
+        <div>
+          <div style="font-weight:700;color:#07122b">AC GROUPS</div>
+          <div style="font-size:13px;color:var(--muted)">Digital products • India</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#products">Products</a>
+        <a href="#why">Why Us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero" style="margin-top:18px">
+      <div class="hero-left">
+        <h1>All your creator tools — one place</h1>
+        <p>Premium eBooks, courses, templates, design packs and software — instant access after payment.</p>
+        <a class="cta" href="#products">Browse products</a>
+      </div>
+      <div class="hero-right">
+        <img src="images/hero-device.jpg" alt="hero" style="width:340px;border-radius:10px;object-fit:cover">
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="grid" style="margin-top:22px">
+
+        <div class="card">
+          <img src="/assets/g1-CZ0-1QBg.png" alt="3000+ digital products">
+          <div class="body">
+            <div class="title">3000+ Digital Products</div>
+            <div class="meta">Collection of tools, assets and resources for creators.</div>
+            <div class="price">₹100</div>
+            <div class="buy"><a href="#" onclick="buyProduct(100, '3000+ Digital Products')">Buy Now</a></div>
+          </div>
+        </div>
+
+        <div class="card featured">
+          <img src="/assets/g2-CZG0td_4.jpeg" alt="overall bundle">
+          <div class="body">
+            <div class="title">Overall Mega Bundle — All Products</div>
+            <div class="meta">Everything in one mega pack — best value.</div>
+            <div class="price">₹499</div>
+            <div class="buy"><a href="#" onclick="buyProduct(499, 'Overall Mega Bundle')">Buy Now</a></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="/assets/g6-B8ZtPG38.png" alt="90 top courses">
+          <div class="body">
+            <div class="title">90 Top Courses</div>
+            <div class="meta">Curated video lessons across design, marketing and code.</div>
+            <div class="price">₹100</div>
+            <div class="buy"><a href="#" onclick="buyProduct(100, '90 Top Courses')">Buy Now</a></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="/assets/g3-BkYY2awR.png" alt="Adobe CC bundle">
+          <div class="body">
+            <div class="title">All Adobe CC Premium</div>
+            <div class="meta">Design & editing software resources.</div>
+            <div class="price">₹100</div>
+            <div class="buy"><a href="#" onclick="buyProduct(100, 'All Adobe CC Premium')">Buy Now</a></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="/assets/g8-Bpu1dpxV.jpeg" alt="mega editing bundle">
+          <div class="body">
+            <div class="title">Mega Editing Bundle</div>
+            <div class="meta">Templates, LUTs and presets for editors.</div>
+            <div class="price">₹100</div>
+            <div class="buy"><a href="#" onclick="buyProduct(100, 'Mega Editing Bundle')">Buy Now</a></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="/assets/g7-D05VMwGj.png" alt="coding notes handwritten">
+          <div class="body">
+            <div class="title">Coding Notes (Handwritten)</div>
+            <div class="meta">Concise handwritten notes for coding interviews & practice.</div>
+            <div class="price">₹199</div>
+            <div class="buy"><a href="#" onclick="buyProduct(199, 'Coding Notes (Handwritten)')">Buy Now</a></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="/assets/g54-BXK6SALc.png" alt="ebooks collection">
+          <div class="body">
+            <div class="title">eBooks Collection</div>
+            <div class="meta">English eBooks across tech, business and self-help.</div>
+            <div class="price">₹100</div>
+            <div class="buy"><a href="#" onclick="buyProduct(100, 'eBooks Collection')">Buy Now</a></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="/assets/g4-CN-dJwvr.png" alt="10 lakh tshirt bundle">
+          <div class="body">
+            <div class="title">10 Lakh+ T-Shirt Bundle</div>
+            <div class="meta">High-quality t-shirt mockups and print-ready designs.</div>
+            <div class="price">₹100</div>
+            <div class="buy"><a href="#" onclick="buyProduct(100, '10 Lakh+ T-Shirt Bundle')">Buy Now</a></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="why" style="margin-top:26px">
+      <h2 style="color:var(--accent);margin-bottom:12px">Why choose AC GROUPS?</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+        <div style="background:white;padding:16px;border-radius:10px;box-shadow:0 6px 18px rgba(11,18,32,0.04)">
+          <strong>High quality</strong>
+          <p style="color:var(--muted)">Products curated by experts.</p>
+        </div>
+        <div style="background:white;padding:16px;border-radius:10px;box-shadow:0 6px 18px rgba(11,18,32,0.04)">
+          <strong>Instant access</strong>
+          <p style="color:var(--muted)">Download links emailed after payment.</p>
+        </div>
+        <div style="background:white;padding:16px;border-radius:10px;box-shadow:0 6px 18px rgba(11,18,32,0.04)">
+          <strong>Affordable</strong>
+          <p style="color:var(--muted)">Value packs for creators in India.</p>
+        </div>
+        <div style="background:white;padding:16px;border-radius:10px;box-shadow:0 6px 18px rgba(11,18,32,0.04)">
+          <strong>Support</strong>
+          <p style="color:var(--muted)">Contact us on WhatsApp for fast help.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="left">
+        <h3 style="margin:0 0 6px 0">Payment & Delivery</h3>
+        <p>After payment, send your payment screenshot on WhatsApp for instant delivery — or reply to the email we send with your download link.</p>
+      </div>
+      <div>
+        <a class="whatsapp" href="https://wa.me/919110660881" target="_blank">Message on WhatsApp</a>
+      </div>
+    </section>
+
+    <footer>
+      © 2025 AC GROUPS • All Rights Reserved
+    </footer>
+  </div>
+
+  <script>
+    gsap.from('.hero', {opacity:0,y:20,duration:0.8});
+    gsap.from('.card', {opacity:0,y:30,duration:0.9,stagger:0.1});
+    gsap.from('#why div', {opacity:0,y:20,duration:0.8,stagger:0.12});
+    gsap.from('.contact', {opacity:0,y:20,duration:0.9,delay:0.6});
+
+    async function buyProduct(amount, productName) {
+      const email = prompt("Enter your email to receive the download link:");
+      if (!email) return alert("Please enter your email!");
+
+      try {
+        const orderRes = await fetch("http://localhost:5000/create-order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ amount })
+        });
+
+        const order = await orderRes.json();
+
+        const options = {
+          key: "rzp_test_Ra9E6PuMYx4AAt",
+          amount: order.amount,
+          currency: "INR",
+          name: "AC GROUPS",
+          description: productName,
+          order_id: order.id,
+          handler: async function (response) {
+            alert("✅ Payment Successful!");
+            await fetch("http://localhost:5000/send-product", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                email,
+                productLink: "https://drive.google.com/drive/folders/1RxM1-i2yIRki9yuADDsSxlHw7YuD1LJU?usp=drive_link"
+              })
+            });
+            alert("🎁 Product link sent to your email!");
+          },
+          theme: { color: "#0052D4" }
+        };
+
+        const rzp = new Razorpay(options);
+        rzp.open();
+      } catch (err) {
+        console.error(err);
+        alert("❌ Payment failed or server not running");
+      }
+    }
+    fetch("http://localhost:5000/create-order", { method: "POST", body: JSON.stringify({ amount: 100 }) })
+    fetch("http://localhost:5000/send-product", { method: "POST", body: JSON.stringify({ email, productLink }) })
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "acgroups-frontend",
+  "version": "1.0.0",
+  "description": "Frontend for AC GROUPS digital store website with GSAP animations and TailwindCSS",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "author": "AC GROUPS",
+  "license": "ISC",
+  "dependencies": {
+    "gsap": "^3.12.5"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.14",
+    "vite": "^5.4.3"
+  }
+}
