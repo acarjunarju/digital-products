@@ -248,6 +248,9 @@
     }
     fetch("http://localhost:5000/create-order", { method: "POST", body: JSON.stringify({ amount: 100 }) })
     fetch("http://localhost:5000/send-product", { method: "POST", body: JSON.stringify({ email, productLink }) })
+    const backendURL = import.meta.env.VITE_BACKEND_URL;
+       fetch(`${backendURL}/create-order`, { ... });
+       fetch(`${backendURL}/send-product`, { ... });
 
   </script>
 </body>
