@@ -198,60 +198,60 @@
     </footer>
   </div>
 
-  <script>
-    gsap.from('.hero', {opacity:0,y:20,duration:0.8});
-    gsap.from('.card', {opacity:0,y:30,duration:0.9,stagger:0.1});
-    gsap.from('#why div', {opacity:0,y:20,duration:0.8,stagger:0.12});
-    gsap.from('.contact', {opacity:0,y:20,duration:0.9,delay:0.6});
+   <script>
+  // ✅ GSAP animations
+  gsap.from('.hero', {opacity:0,y:20,duration:0.8});
+  gsap.from('.card', {opacity:0,y:30,duration:0.9,stagger:0.1});
+  gsap.from('#why div', {opacity:0,y:20,duration:0.8,stagger:0.12});
+  gsap.from('.contact', {opacity:0,y:20,duration:0.9,delay:0.6});
 
-    async function buyProduct(amount, productName) {
-      const email = prompt("Enter your email to receive the download link:");
-      if (!email) return alert("Please enter your email!");
+  // ✅ Use live backend URL (Render)
+  const backendURL = "https://acgroups-backend.onrender.com"; // ← replace if your Render URL is different
 
-      try {
-        const orderRes = await fetch("http://localhost:5000/create-order", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ amount })
-        });
+  async function buyProduct(amount, productName, productLink) {
+    const email = prompt("Enter your email to receive the download link:");
+    if (!email) return alert("Please enter your email!");
 
-        const order = await orderRes.json();
+    try {
+      // ✅ Create order on backend
+      const orderRes = await fetch(`${backendURL}/create-order`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amount })
+      });
 
-        const options = {
-          key: "rzp_test_Ra9E6PuMYx4AAt",
-          amount: order.amount,
-          currency: "INR",
-          name: "AC GROUPS",
-          description: productName,
-          order_id: order.id,
-          handler: async function (response) {
-            alert("✅ Payment Successful!");
-            await fetch("http://localhost:5000/send-product", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                email,
-                productLink: "https://drive.google.com/drive/folders/1RxM1-i2yIRki9yuADDsSxlHw7YuD1LJU?usp=drive_link"
-              })
-            });
-            alert("🎁 Product link sent to your email!");
-          },
-          theme: { color: "#0052D4" }
-        };
+      const order = await orderRes.json();
+      if (!order.id) throw new Error("Failed to create order");
 
-        const rzp = new Razorpay(options);
-        rzp.open();
-      } catch (err) {
-        console.error(err);
-        alert("❌ Payment failed or server not running");
-      }
+      // ✅ Razorpay options
+      const options = {
+        key: "rzp_test_Ra9E6PuMYx4AAt", // Razorpay Test Key
+        amount: order.amount,
+        currency: "INR",
+        name: "AC GROUPS",
+        description: productName,
+        order_id: order.id,
+        handler: async function (response) {
+          alert("✅ Payment Successful!");
+          await fetch(`${backendURL}/send-product`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, productLink })
+          });
+          alert("🎁 Product link sent to your email!");
+        },
+        theme: { color: "#0052D4" }
+      };
+
+      const rzp = new Razorpay(options);
+      rzp.open();
+    } catch (err) {
+      console.error(err);
+      alert("❌ Payment failed or server not running");
     }
-    fetch("http://localhost:5000/create-order", { method: "POST", body: JSON.stringify({ amount: 100 }) })
-    fetch("http://localhost:5000/send-product", { method: "POST", body: JSON.stringify({ email, productLink }) })
-    const backendURL = import.meta.env.VITE_BACKEND_URL;
-       fetch(`${backendURL}/create-order`, { ... });
-       fetch(`${backendURL}/send-product`, { ... });
+  }
+</script>
 
-  </script>
+   
 </body>
 </html>
